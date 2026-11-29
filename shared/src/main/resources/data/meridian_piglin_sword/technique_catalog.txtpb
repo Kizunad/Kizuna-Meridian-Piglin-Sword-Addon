@@ -111,7 +111,7 @@ definitions {
       slot_id: "hand_meridian"
       phase: FREE
       matching: ANY_ATTRIBUTE_AT_LEAST_PHASE
-      amount { value: 3 unit: QI }
+      amount { value: 2 unit: QI }
       distribution: EVEN
     }
   }
@@ -121,7 +121,7 @@ definitions {
     recovery_millis: 650
     interruptible_by_damage: true
   }
-  cooldown_millis: 3000
+  cooldown_millis: 1500
   follow_up {
     transitions {
       previous { id: "meridian_piglin_sword:coil" version: 1 }
@@ -199,7 +199,7 @@ definitions {
       slot_id: "hand_meridian"
       phase: FREE
       matching: ANY_ATTRIBUTE_AT_LEAST_PHASE
-      amount { value: 4 unit: QI }
+      amount { value: 3 unit: QI }
       distribution: EVEN
     }
   }
@@ -209,7 +209,7 @@ definitions {
     recovery_millis: 350
     interruptible_by_damage: true
   }
-  cooldown_millis: 5000
+  cooldown_millis: 3000
   effects {
     at_millis: 0
     presentation {
@@ -225,7 +225,7 @@ definitions {
       distance { value: 3 unit: METER }
       angle { value: 60 unit: DEGREE }
       facing_offset { value: 0 unit: DEGREE }
-      multiplier { value: 0.4 unit: RATIO }
+      multiplier { value: 0.5 unit: RATIO }
       maximum_targets: 1
       cast_target_limit: 1
       knockback { value: 0 unit: RATIO }
@@ -252,7 +252,7 @@ definitions {
       distance { value: 3 unit: METER }
       angle { value: 60 unit: DEGREE }
       facing_offset { value: 0 unit: DEGREE }
-      multiplier { value: 0.4 unit: RATIO }
+      multiplier { value: 0.5 unit: RATIO }
       maximum_targets: 1
       cast_target_limit: 1
       knockback { value: 0 unit: RATIO }
@@ -279,7 +279,7 @@ definitions {
       distance { value: 3 unit: METER }
       angle { value: 60 unit: DEGREE }
       facing_offset { value: 0 unit: DEGREE }
-      multiplier { value: 0.4 unit: RATIO }
+      multiplier { value: 0.5 unit: RATIO }
       maximum_targets: 1
       cast_target_limit: 1
       knockback { value: 0 unit: RATIO }
@@ -341,7 +341,7 @@ definitions {
     recovery_millis: 350
     interruptible_by_damage: true
   }
-  cooldown_millis: 6000
+  cooldown_millis: 3000
   follow_up {
     only_follow_up: true
     transitions {
@@ -707,7 +707,7 @@ definitions {
       angle { value: 60 unit: DEGREE }
       facing_offset { value: 0 unit: DEGREE }
       multiplier { value: 1.5 unit: RATIO }
-      maximum_targets: 128
+      maximum_targets: 8
       cast_target_limit: 128
       knockback { value: 0 unit: RATIO }
       can_two_hand: false

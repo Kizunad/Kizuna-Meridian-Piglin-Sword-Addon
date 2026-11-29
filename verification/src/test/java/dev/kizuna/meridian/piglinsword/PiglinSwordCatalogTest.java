@@ -73,7 +73,7 @@ public final class PiglinSwordCatalogTest {
         TechniqueDefinition definition = definition(catalog(), WIND_ID);
         assertEquals(NAMESPACE + ":piglin_sword_wind_around", presentationId(definition));
         assertEquals(350, definition.getPhases().getWarmupMillis());
-        assertEquals(3000, definition.getCooldownMillis());
+        assertEquals(1500, definition.getCooldownMillis());
         var strike = weaponStrikes(definition).get(0);
         assertEquals(1.0D, strike.getMultiplier().getValue(), EPSILON);
         assertEquals(StrikeShape.SINGLE_TARGET, strike.getShape());
@@ -93,11 +93,11 @@ public final class PiglinSwordCatalogTest {
         assertEquals(200, definition.getPhases().getActiveMillis());
         assertEquals(350, definition.getPhases().getRecoveryMillis());
         assertEquals(NAMESPACE + ":piglin_sword_quiver", presentationId(definition));
-        assertEquals(5000, definition.getCooldownMillis());
+        assertEquals(3000, definition.getCooldownMillis());
         var effects = weaponStrikes(definition);
         assertEquals(List.of(300L, 400L, 500L), definition.getEffectsList().stream()
                 .filter(TechniqueEffect::hasWeaponStrike).map(TechniqueEffect::getAtMillis).toList());
-        assertEquals(List.of(0.4D, 0.4D, 0.4D), effects.stream()
+        assertEquals(List.of(0.5D, 0.5D, 0.5D), effects.stream()
                 .map(strike -> strike.getMultiplier().getValue()).toList());
         assertEquals(3, effects.stream().map(strike -> strike.getDedupGroup()).distinct().count());
         assertFalse(effects.get(0).getLastStrike());

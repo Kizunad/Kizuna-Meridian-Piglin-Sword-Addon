@@ -50,8 +50,10 @@ public final class PiglinSwordCoilGameTest {
     private static final int LOGIN_GRACE = 61;
     private static final int TIMEOUT = 180;
     private static final double INITIAL_DISTANCE = 2;
-    private static final double MAX_DISTANCE = 3;
+    /** 缠剑出手 3 米加金剑长 1 米：牵制半径就是建缠时够得着的距离。 */
+    private static final double MAX_DISTANCE = 4;
     private static final double OUTSIDE = 5;
+    private static final double DISTANCE_EPSILON = 1e-6;
     private static final float FACING_CASTER = 180;
     private static final double COUNTER_FORCE = 1.5;
     private static final long FORCE_DURATION = 15000;
@@ -293,17 +295,20 @@ public final class PiglinSwordCoilGameTest {
 
     @GameTest(maxTicks = TIMEOUT)
     public void walkingStopsAtLeashAndTeleportBreaksIt(GameTestHelper test) {
-        // 正常行走可退到三格边界；强制移位越界后两端松开。
+        // 正常行走可退到四格边界；强制移位越界后两端松开。
+        // 横着往 −x 走：场地 8 格见方，顺着 +z 退两格多就撞上场地边的屏障，到不了四格。
         var duel = duel(test);
         duel.bind().thenExecute(() -> {
             var target = duel.target();
-            target.move(MoverType.SELF, new Vec3(0, 0, OUTSIDE));
-            test.assertTrue(duel.caster().distanceTo(target) == MAX_DISTANCE, "行走没有停在三格");
-            test.assertTrue(has(target, COILED), "三格边界提前松开");
+            target.move(MoverType.SELF, new Vec3(-OUTSIDE, 0, 0));
+            double walked = duel.caster().distanceTo(target);
+            test.assertTrue(Math.abs(walked - MAX_DISTANCE) < DISTANCE_EPSILON, "行走没有停在四格：" + walked);
+            test.assertTrue(has(target, COILED), "四格边界提前松开");
             var packet = new ServerboundMovePlayerPacket.Pos(target.getX(), target.getY(), target.getZ() + 1,
                     target.onGround(), target.horizontalCollision);
             target.connection.handleMovePlayer(packet);
-            test.assertTrue(duel.caster().distanceTo(target) == MAX_DISTANCE, "玩家位置包越过牵制距离");
+            double pushed = duel.caster().distanceTo(target);
+            test.assertTrue(Math.abs(pushed - MAX_DISTANCE) < DISTANCE_EPSILON, "玩家位置包越过牵制距离：" + pushed);
             target.setPos(target.position().add(0, 0, 1));
         }).thenWaitUntil(duel::cleared).thenExecute(() -> test.assertTrue(duel.pulls().isEmpty(), "脱离仍抽伤"))
                 .thenExecute(duel::done).thenSucceed();

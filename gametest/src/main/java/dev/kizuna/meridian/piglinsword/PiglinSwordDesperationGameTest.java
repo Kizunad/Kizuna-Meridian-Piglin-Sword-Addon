@@ -33,7 +33,8 @@ public final class PiglinSwordDesperationGameTest {
     private static final int RECOVERY_TICKS = 12;
     private static final int DUEL_TIMEOUT = 100;
     private static final double TARGET_DISTANCE = 2;
-    private static final double OUT_OF_REACH = 5;
+    /** 泼金出手 4 米加金剑长 1 米，6 米在够不着的地方。 */
+    private static final double OUT_OF_REACH = 6;
 
     private static final BlockPos START = new BlockPos(2, 2, 2);
 
