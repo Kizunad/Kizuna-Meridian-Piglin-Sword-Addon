@@ -13,6 +13,7 @@ dependencies {
 test {
     useJUnit()
     include '**/PiglinSwordCatalogTest.class'
+    include '**/PiglinSwordDamageTagTest.class'
     systemProperty 'piglinSword.fabricJar', project(':fabric').tasks.named('jar').get().archiveFile.get().asFile
     dependsOn ':fabric:jar'
 }

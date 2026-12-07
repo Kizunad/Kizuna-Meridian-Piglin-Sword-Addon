@@ -265,6 +265,10 @@ public final class PiglinSwordGameTest {
                         PREFIX + "quiver_torso_main_hand", PREFIX + "quiver_legs_main_hand");
                 context.assertTrue(target.damageTypes.equals(expected),
                         "抖的三落点不独立：" + target.damageTypes);
+                // 入口计次测不出受击间隔吞伤：三击各自都要真的扣掉生命。
+                context.assertTrue(target.healthDrops.size() == expected.size()
+                                && target.healthDrops.stream().allMatch(drop -> drop > 0.0F),
+                        "冷剑抖有击被原版受击间隔吞掉，各击掉血：" + target.healthDrops);
                 context.succeed();
             } finally {
                 fixture.close();
@@ -1346,6 +1350,7 @@ public final class PiglinSwordGameTest {
     private static final class ObservedCow extends Cow {
         private int hits;
         private final List<String> damageTypes = new ArrayList<>();
+        private final List<Float> healthDrops = new ArrayList<>();
 
         private ObservedCow(Level level) {
             // 保留牛的真实受伤链，只记录每次伤害类型和命中次数。
@@ -1357,7 +1362,10 @@ public final class PiglinSwordGameTest {
             // 记录后继续调用原版入口，确保生命值、盾和 Vanilla Damage 规则都真实执行。
             hits++;
             damageTypes.add(source.typeHolder().unwrapKey().orElseThrow().identifier().toString());
-            return super.hurtServer(level, source, amount);
+            float before = getHealth();
+            boolean hurt = super.hurtServer(level, source, amount);
+            healthDrops.add(before - getHealth());
+            return hurt;
         }
     }
 }
