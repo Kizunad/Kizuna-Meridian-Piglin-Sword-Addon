@@ -1,0 +1,442 @@
+{
+  "title": "technique.meridian_piglin_sword.quiver",
+  "camera": {
+    "yaw": 18,
+    "pitch": 12,
+    "zoom": 1.2,
+    "focus": [
+      2.9,
+      1.55,
+      1.5
+    ]
+  },
+  "blocks": [
+    {
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        4,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        4,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        4,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        5,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        5,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        5,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    }
+  ],
+  "actors": [
+    {
+      "id": "hero",
+      "type": "player",
+      "at": [
+        2.0,
+        1,
+        1.5
+      ],
+      "yaw": -90,
+      "main_hand": "minecraft:golden_sword"
+    },
+    {
+      "id": "target",
+      "type": "minecraft:armor_stand",
+      "at": [
+        3.5,
+        1,
+        1.5
+      ],
+      "yaw": 90
+    }
+  ],
+  "steps": [
+    {
+      "text": "demo.meridian_piglin_sword.quiver.stance",
+      "ticks": 30,
+      "actions": [
+        {
+          "do": "key",
+          "key": "key.meridian_combat.stance",
+          "label": "key.meridian_combat.stance",
+          "press_at": 0.5
+        },
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "piglin_sword_quiver",
+          "progress": [
+            0,
+            0
+          ],
+          "from": 0.5
+        }
+      ]
+    },
+    {
+      "text": "demo.meridian_piglin_sword.quiver.slow",
+      "ticks": 63,
+      "actions": [
+        {
+          "do": "key",
+          "key": "$technique_key",
+          "label": "$technique_slot",
+          "press_at": 0.095
+        },
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "piglin_sword_quiver",
+          "progress": [
+            0,
+            1.0
+          ],
+          "from": 0.095,
+          "to": 0.905
+        },
+        {
+          "do": "highlight",
+          "box": [
+            3,
+            1,
+            1,
+            3,
+            2,
+            1
+          ],
+          "tone": "note",
+          "label": "demo.meridian_piglin_sword.quiver.label.hit1",
+          "from": 0.381,
+          "to": 0.476
+        },
+        {
+          "do": "particles",
+          "kind": "spark",
+          "at": [
+            3.25,
+            2.25,
+            1.5
+          ],
+          "spread": [
+            0.15,
+            0.15,
+            0.15
+          ],
+          "count": 8,
+          "from": 0.381,
+          "to": 0.533
+        },
+        {
+          "do": "highlight",
+          "box": [
+            3,
+            1,
+            1,
+            3,
+            2,
+            1
+          ],
+          "tone": "note",
+          "label": "demo.meridian_piglin_sword.quiver.label.hit2",
+          "from": 0.476,
+          "to": 0.571
+        },
+        {
+          "do": "particles",
+          "kind": "spark",
+          "at": [
+            3.25,
+            2.25,
+            1.5
+          ],
+          "spread": [
+            0.15,
+            0.15,
+            0.15
+          ],
+          "count": 8,
+          "from": 0.476,
+          "to": 0.629
+        },
+        {
+          "do": "highlight",
+          "box": [
+            3,
+            1,
+            1,
+            3,
+            2,
+            1
+          ],
+          "tone": "note",
+          "label": "demo.meridian_piglin_sword.quiver.label.hit3",
+          "from": 0.571,
+          "to": 1.0
+        },
+        {
+          "do": "particles",
+          "kind": "spark",
+          "at": [
+            3.25,
+            2.25,
+            1.5
+          ],
+          "spread": [
+            0.15,
+            0.15,
+            0.15
+          ],
+          "count": 8,
+          "from": 0.571,
+          "to": 0.724
+        }
+      ],
+      "detail": "demo.meridian_piglin_sword.quiver.slow.detail"
+    },
+    {
+      "text": "demo.meridian_piglin_sword.quiver.press",
+      "ticks": 43,
+      "actions": [
+        {
+          "do": "key",
+          "key": "$technique_key",
+          "label": "$technique_slot",
+          "press_at": 0.233
+        },
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "piglin_sword_quiver",
+          "progress": [
+            0,
+            1.0
+          ],
+          "from": 0.233,
+          "to": 0.628
+        },
+        {
+          "do": "highlight",
+          "box": [
+            3,
+            1,
+            1,
+            3,
+            2,
+            1
+          ],
+          "tone": "note",
+          "from": 0.372,
+          "to": 0.419
+        },
+        {
+          "do": "particles",
+          "kind": "spark",
+          "at": [
+            3.25,
+            2.25,
+            1.5
+          ],
+          "spread": [
+            0.15,
+            0.15,
+            0.15
+          ],
+          "count": 8,
+          "from": 0.372,
+          "to": 0.447
+        },
+        {
+          "do": "highlight",
+          "box": [
+            3,
+            1,
+            1,
+            3,
+            2,
+            1
+          ],
+          "tone": "note",
+          "from": 0.419,
+          "to": 0.465
+        },
+        {
+          "do": "particles",
+          "kind": "spark",
+          "at": [
+            3.25,
+            2.25,
+            1.5
+          ],
+          "spread": [
+            0.15,
+            0.15,
+            0.15
+          ],
+          "count": 8,
+          "from": 0.419,
+          "to": 0.493
+        },
+        {
+          "do": "highlight",
+          "box": [
+            3,
+            1,
+            1,
+            3,
+            2,
+            1
+          ],
+          "tone": "note",
+          "from": 0.465,
+          "to": 0.674
+        },
+        {
+          "do": "particles",
+          "kind": "spark",
+          "at": [
+            3.25,
+            2.25,
+            1.5
+          ],
+          "spread": [
+            0.15,
+            0.15,
+            0.15
+          ],
+          "count": 8,
+          "from": 0.465,
+          "to": 0.54
+        }
+      ],
+      "detail": "demo.meridian_piglin_sword.quiver.press.detail"
+    },
+    {
+      "text": "demo.meridian_piglin_sword.quiver.reach",
+      "ticks": 50,
+      "actions": [
+        {
+          "do": "highlight",
+          "box": [
+            2,
+            1,
+            1,
+            5,
+            1,
+            1
+          ],
+          "tone": "place",
+          "label": "demo.meridian_piglin_sword.quiver.label.reach"
+        }
+      ],
+      "detail": "demo.meridian_piglin_sword.quiver.reach.detail"
+    }
+  ]
+}

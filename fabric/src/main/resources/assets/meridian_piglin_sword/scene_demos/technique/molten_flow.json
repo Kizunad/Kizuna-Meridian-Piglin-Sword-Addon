@@ -1,0 +1,198 @@
+{
+  "title": "technique.meridian_piglin_sword.molten_flow",
+  "camera": {
+    "yaw": 22,
+    "pitch": 12,
+    "zoom": 1.35,
+    "focus": [
+      2.5,
+      1.6,
+      1.5
+    ]
+  },
+  "blocks": [
+    {
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        1,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        2,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        0
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        1
+      ],
+      "state": "minecraft:smooth_stone"
+    },
+    {
+      "at": [
+        3,
+        0,
+        2
+      ],
+      "state": "minecraft:smooth_stone"
+    }
+  ],
+  "actors": [
+    {
+      "id": "hero",
+      "type": "player",
+      "at": [
+        2.5,
+        1,
+        1.5
+      ],
+      "yaw": -90,
+      "main_hand": "minecraft:golden_sword"
+    }
+  ],
+  "steps": [
+    {
+      "text": "demo.meridian_piglin_sword.molten_flow.stance",
+      "ticks": 30,
+      "actions": [
+        {
+          "do": "key",
+          "key": "key.meridian_combat.stance",
+          "label": "key.meridian_combat.stance",
+          "press_at": 0.5
+        },
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "piglin_sword_molten",
+          "progress": [
+            0,
+            0
+          ],
+          "from": 0.5
+        }
+      ]
+    },
+    {
+      "text": "demo.meridian_piglin_sword.molten_flow.press",
+      "ticks": 49,
+      "actions": [
+        {
+          "do": "key",
+          "key": "$technique_key",
+          "label": "$technique_slot",
+          "press_at": 0.204
+        },
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "piglin_sword_molten",
+          "progress": [
+            0,
+            1.0
+          ],
+          "from": 0.204,
+          "to": 0.673
+        },
+        {
+          "do": "highlight",
+          "box": [
+            2,
+            1,
+            1,
+            2,
+            2,
+            1
+          ],
+          "tone": "note",
+          "label": "demo.meridian_piglin_sword.molten_flow.label.effect",
+          "from": 0.531
+        },
+        {
+          "do": "particles",
+          "kind": "spark",
+          "at": [
+            2.5,
+            2.2,
+            1.5
+          ],
+          "spread": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "count": 8,
+          "from": 0.531,
+          "to": 0.694
+        }
+      ],
+      "detail": "demo.meridian_piglin_sword.molten_flow.press.detail"
+    },
+    {
+      "text": "demo.meridian_piglin_sword.molten_flow.note",
+      "ticks": 50,
+      "actions": [
+        {
+          "do": "pose",
+          "actor": "hero",
+          "driver": "player_animation",
+          "animation": "piglin_sword_molten",
+          "progress": [
+            1,
+            1
+          ]
+        }
+      ],
+      "detail": "demo.meridian_piglin_sword.molten_flow.note.detail"
+    }
+  ]
+}
