@@ -141,6 +141,13 @@ definitions {
   }
   effects {
     at_millis: 350
+    sound {
+      sound_id: "meridian_piglin_sword:technique.wind_around" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
+  effects {
+    at_millis: 350
     weapon_strike {
       shape: SINGLE_TARGET
       distance { value: 3 unit: METER }
@@ -220,6 +227,13 @@ definitions {
   }
   effects {
     at_millis: 300
+    sound {
+      sound_id: "meridian_piglin_sword:technique.quiver" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
+  effects {
+    at_millis: 300
     weapon_strike {
       shape: SINGLE_TARGET
       distance { value: 3 unit: METER }
@@ -247,6 +261,13 @@ definitions {
   }
   effects {
     at_millis: 400
+    sound {
+      sound_id: "meridian_piglin_sword:technique.quiver" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
+  effects {
+    at_millis: 400
     weapon_strike {
       shape: SINGLE_TARGET
       distance { value: 3 unit: METER }
@@ -270,6 +291,13 @@ definitions {
       heat_status_id: "meridian_piglin_sword:molten"
       heated_main_hand_damage_type_id: "meridian_piglin_sword:heated_quiver_torso_main_hand"
       heated_off_hand_damage_type_id: "meridian_piglin_sword:heated_quiver_torso_off_hand"
+    }
+  }
+  effects {
+    at_millis: 500
+    sound {
+      sound_id: "meridian_piglin_sword:technique.quiver" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
   effects {
@@ -378,6 +406,13 @@ definitions {
       id: "meridian_piglin_sword:piglin_sword_spring_back"
       duration: UNTIL_RECOVERY_END
       start_millis: 0
+    }
+  }
+  effects {
+    at_millis: 250
+    sound {
+      sound_id: "meridian_piglin_sword:technique.spring_back" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
   effects {
@@ -601,6 +636,13 @@ definitions {
     interruptible_by_damage: true
   }
   cooldown_millis: 40000
+  effects {
+    at_millis: 0
+    sound {
+      sound_id: "meridian_piglin_sword:technique.molten_flow" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
   effects {
     at_millis: 0
     presentation {

@@ -1,0 +1,26 @@
+{
+  "technique.wind_around": {
+    "subtitle": "subtitles.meridian_technique.pool.sword",
+    "sounds": [
+      "meridian_technique:pool/sword/swing_a"
+    ]
+  },
+  "technique.quiver": {
+    "subtitle": "subtitles.meridian_technique.pool.sword",
+    "sounds": [
+      "meridian_technique:pool/sword/swing_b"
+    ]
+  },
+  "technique.spring_back": {
+    "subtitle": "subtitles.meridian_technique.pool.sword",
+    "sounds": [
+      "meridian_technique:pool/sword/hit_a"
+    ]
+  },
+  "technique.molten_flow": {
+    "subtitle": "subtitles.meridian_technique.pool.sword",
+    "sounds": [
+      "meridian_technique:pool/sword/hit_b"
+    ]
+  }
+}
