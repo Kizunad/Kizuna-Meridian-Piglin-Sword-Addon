@@ -176,7 +176,7 @@ definitions {
   }
   presentation {
     icon_id: "meridian_piglin_sword:wind_around"
-    display_name: "绕"
+    display_name: "绕盾刺"
     description: "剑尖不与盾面争力，顺着缝隙绕进去。"
   }
 }
@@ -329,7 +329,7 @@ definitions {
   }
   presentation {
     icon_id: "meridian_piglin_sword:quiver"
-    display_name: "抖"
+    display_name: "三连刺"
     description: "腕骨轻颤，剑尖连点三处，不给厚甲留整块的受力面。"
   }
 }
@@ -444,7 +444,7 @@ definitions {
   }
   presentation {
     icon_id: "meridian_piglin_sword:spring_back"
-    display_name: "弹"
+    display_name: "弹剑反刺"
     description: "借着挡住剑锋的硬劲回抽，剑刃从另一侧弹回前方。"
   }
 }
@@ -574,7 +574,7 @@ definitions {
   }
   presentation {
     icon_id: "meridian_piglin_sword:coil"
-    display_name: "缠"
+    display_name: "缠剑锁腕"
     description: "剑身盘上持兵的前臂，一下下割紧，抽回时刃口咬得最深。"
   }
 }
@@ -665,7 +665,7 @@ definitions {
   }
   presentation {
     icon_id: "meridian_piglin_sword:molten_flow"
-    display_name: "流金"
+    display_name: "流金斩"
     description: "运气暖透金刃，垂下的剑尖能兜过盾沿。"
   }
 }
