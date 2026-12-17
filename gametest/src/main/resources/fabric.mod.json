@@ -13,7 +13,8 @@
       "dev.kizuna.meridian.piglinsword.PiglinSwordCoilGameTest",
       "dev.kizuna.meridian.piglinsword.PiglinSwordSplashGameTest",
       "dev.kizuna.meridian.piglinsword.PiglinSwordDesperationGameTest",
-      "dev.kizuna.meridian.piglinsword.PiglinSwordSourcesGameTest"
+      "dev.kizuna.meridian.piglinsword.PiglinSwordSourcesGameTest",
+      "dev.kizuna.meridian.piglinsword.PiglinSwordTwistGameTest"
     ]
   },
   "depends": {

@@ -172,6 +172,7 @@ definitions {
       heat_status_id: "meridian_piglin_sword:molten"
       heated_main_hand_damage_type_id: "meridian_piglin_sword:wind_around_main_hand"
       heated_off_hand_damage_type_id: "meridian_piglin_sword:wind_around_off_hand"
+      placement { main: "arms" }
     }
   }
   presentation {
@@ -200,6 +201,12 @@ definitions {
     tags: "human:arm_muscle"
     minimum_count: 1
     maximum_count: 6
+  }
+  body_scaling {
+    slot_ids: "arm_muscle"
+    ability: BURST
+    minimum { value: 0.8 unit: RATIO }
+    maximum { value: 1.3 unit: RATIO }
   }
   cost {
     qi {
@@ -257,6 +264,7 @@ definitions {
       heat_status_id: "meridian_piglin_sword:molten"
       heated_main_hand_damage_type_id: "meridian_piglin_sword:heated_quiver_head_main_hand"
       heated_off_hand_damage_type_id: "meridian_piglin_sword:heated_quiver_head_off_hand"
+      timing { kind: INTERCEPT stagger_millis: 600 }
     }
   }
   effects {
@@ -291,6 +299,7 @@ definitions {
       heat_status_id: "meridian_piglin_sword:molten"
       heated_main_hand_damage_type_id: "meridian_piglin_sword:heated_quiver_torso_main_hand"
       heated_off_hand_damage_type_id: "meridian_piglin_sword:heated_quiver_torso_off_hand"
+      timing { kind: INTERCEPT stagger_millis: 600 }
     }
   }
   effects {
@@ -325,6 +334,7 @@ definitions {
       heat_status_id: "meridian_piglin_sword:molten"
       heated_main_hand_damage_type_id: "meridian_piglin_sword:heated_quiver_legs_main_hand"
       heated_off_hand_damage_type_id: "meridian_piglin_sword:heated_quiver_legs_off_hand"
+      timing { kind: INTERCEPT stagger_millis: 600 }
     }
   }
   presentation {
@@ -353,6 +363,12 @@ definitions {
     tags: "human:arm_muscle"
     minimum_count: 1
     maximum_count: 6
+  }
+  body_scaling {
+    slot_ids: "arm_muscle"
+    ability: STRENGTH
+    minimum { value: 0.8 unit: RATIO }
+    maximum { value: 1.3 unit: RATIO }
   }
   cost {
     qi {
@@ -440,6 +456,7 @@ definitions {
       heat_status_id: "meridian_piglin_sword:molten"
       heated_main_hand_damage_type_id: "meridian_piglin_sword:heated_spring_back_main_hand"
       heated_off_hand_damage_type_id: "meridian_piglin_sword:heated_spring_back_off_hand"
+      shove { kind: SHOVE_RETREAT distance { value: 1 unit: METER } }
     }
   }
   presentation {
@@ -489,6 +506,12 @@ definitions {
     tags: "human:arm_muscle"
     minimum_count: 1
     maximum_count: 6
+  }
+  body_scaling {
+    slot_ids: "arm_muscle"
+    ability: STRENGTH
+    minimum { value: 0.8 unit: RATIO }
+    maximum { value: 1.3 unit: RATIO }
   }
   cost {
     qi {
@@ -563,6 +586,10 @@ definitions {
       heat_status_id: "meridian_piglin_sword:molten"
       heated_main_hand_damage_type_id: "meridian_piglin_sword:heated_coil_main_hand"
       heated_off_hand_damage_type_id: "meridian_piglin_sword:heated_coil_off_hand"
+      exploit {
+        any { state: EXPLOIT_ARM_HURT }
+        stagger_millis: 600
+      }
     }
   }
   effects {
@@ -717,6 +744,12 @@ definitions {
     minimum_count: 1
     maximum_count: 6
   }
+  body_scaling {
+    slot_ids: "arm_muscle"
+    ability: STRENGTH
+    minimum { value: 0.8 unit: RATIO }
+    maximum { value: 1.3 unit: RATIO }
+  }
   cost {
     qi {
       slot_id: "hand_meridian"
@@ -770,6 +803,7 @@ definitions {
         drops_per_target: 2
         drop_limit: 9
       }
+      timing { kind: PUNISH punish_multiplier { value: 1.5 unit: RATIO } stagger_millis: 400 }
     }
   }
   presentation {
